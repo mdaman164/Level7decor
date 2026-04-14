@@ -1,0 +1,94 @@
+/* Window Controls Styling */
+
+.window-controls {
+  position: fixed;
+  top: 10px;
+  right: 10px;
+  display: flex;
+  gap: 8px;
+  z-index: 10000;
+  -webkit-app-region: drag; /* Make window draggable from this area */
+}
+
+.control-btn {
+  -webkit-app-region: no-drag; /* Make buttons clickable */
+  width: 36px;
+  height: 36px;
+  border: none;
+  background: transparent;
+  color: white;
+  font-size: 18px;
+  font-weight: 300;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  user-select: none;
+}
+
+.minimize-btn {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.minimize-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.minimize-btn:active {
+  background: rgba(255, 255, 255, 0.15);
+  transform: scale(0.95);
+}
+
+.maximize-btn {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.maximize-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.maximize-btn:active {
+  background: rgba(255, 255, 255, 0.15);
+  transform: scale(0.95);
+}
+
+.close-btn {
+  background: rgba(255, 77, 77, 0.2);
+}
+
+.close-btn:hover {
+  background: rgba(255, 77, 77, 0.4);
+}
+
+.close-btn:active {
+  background: rgba(255, 77, 77, 0.3);
+  transform: scale(0.95);
+}
+
+/* Responsive - Hide on small screens */
+@media (max-width: 768px) {
+  .window-controls {
+    top: 5px;
+    right: 5px;
+    gap: 4px;
+  }
+
+  .control-btn {
+    width: 32px;
+    height: 32px;
+    font-size: 16px;
+  }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  .window-controls {
+    opacity: 0.8;
+  }
+
+  .window-controls:hover {
+    opacity: 1;
+  }
+}

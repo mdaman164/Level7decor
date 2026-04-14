@@ -1,0 +1,111 @@
+{
+  "name": "level7decor",
+  "version": "1.0.0",
+  "description": "Level7 Decor - Project Management Desktop Application",
+  "author": "Level7 Team",
+  "main": "desktop/main.js",
+  "homepage": "./",
+  "homepage-electron": "file://%PUBLIC_URL%/index.html",
+  "private": true,
+  "dependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-scripts": "5.0.1",
+    "axios": "^1.3.0",
+    "electron-is-dev": "^2.0.0"
+  },
+  "devDependencies": {
+    "electron": "latest",
+    "electron-builder": "^24.6.4",
+    "concurrently": "^7.6.0",
+    "wait-on": "^7.0.1"
+  },
+  "scripts": {
+    "react-start": "react-scripts start",
+    "react-build": "react-scripts build",
+    "react-test": "react-scripts test",
+    "react-eject": "react-scripts eject",
+    "server-start": "node server.js",
+    "electron-start": "wait-on http://localhost:3000 && electron .",
+    "start": "concurrently \"npm run react-start\" \"npm run electron-start\"",
+    "start-with-backend": "concurrently \"npm run server-start\" \"npm run react-start\" \"npm run electron-start\"",
+    "build": "npm run react-build && npm run electron-build",
+    "electron-build": "electron-builder --publish=never",
+    "electron-build-win": "npm run react-build && electron-builder --win",
+    "electron-build-mac": "npm run react-build && electron-builder --mac",
+    "electron-build-linux": "npm run react-build && electron-builder --linux",
+    "electron-build-all": "npm run react-build && electron-builder -mwl",
+    "test": "react-scripts test",
+    "eject": "react-scripts eject"
+  },
+  "eslintConfig": {
+    "extends": [
+      "react-app"
+    ]
+  },
+  "browserslist": {
+    "production": [
+      ">0.2%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 1 chrome version",
+      "last 1 firefox version",
+      "last 1 safari version"
+    ]
+  },
+  "build": {
+    "appId": "com.level7decor.app",
+    "productName": "Level7 Decor",
+    "files": [
+      "build/**/*",
+      "desktop/**/*",
+      "node_modules/**/*",
+      "package.json"
+    ],
+    "directories": {
+      "buildResources": "public",
+      "output": "dist"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        "portable"
+      ],
+      "icon": "public/favicon.ico",
+      "certificateFile": null,
+      "certificatePassword": null,
+      "signingHashAlgorithms": [
+        "sha256"
+      ],
+      "sign": null
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Level7 Decor"
+    },
+    "mac": {
+      "target": [
+        "dmg",
+        "zip"
+      ],
+      "icon": "public/favicon.icns"
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "icon": "public/favicon.png"
+    }
+  }
+}

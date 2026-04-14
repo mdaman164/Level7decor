@@ -1,0 +1,258 @@
+/* ========================================
+   Navbar Component Styles
+   ======================================== */
+
+.navbar {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  padding: 0;
+  margin: 0;
+}
+
+.navbar-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 25px;
+  gap: 40px;
+}
+
+/* Navbar Brand/Logo */
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.brand-title {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+  color: white;
+  letter-spacing: 0.5px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Navbar Menu */
+.navbar-menu {
+  display: flex;
+  gap: 10px;
+  flex: 1;
+  justify-content: center;
+}
+
+/* Navigation Button */
+.nav-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px;
+  background: rgba(255, 255, 255, 0.15);
+  border: 2px solid transparent;
+  border-radius: 8px;
+  color: white;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.nav-button:hover {
+  background: rgba(255, 255, 255, 0.25);
+  transform: translateY(-2px);
+}
+
+/* Active Button */
+.nav-button.active {
+  background: white;
+  color: #667eea;
+  border-color: white;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.nav-button.active:hover {
+  background: white;
+  color: #667eea;
+}
+
+/* Navigation Icon */
+.nav-icon {
+  font-size: 18px;
+  display: inline-flex;
+}
+
+/* Navigation Text */
+.nav-text {
+  display: inline;
+}
+
+/* Navbar Right (User Info) */
+.navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  flex-shrink: 0;
+}
+
+.user-info {
+  color: white;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* ========================================
+   Responsive Design
+   ======================================== */
+
+/* Tablet (768px and below) */
+@media (max-width: 768px) {
+  .navbar-container {
+    padding: 12px 15px;
+    gap: 15px;
+  }
+
+  .brand-title {
+    font-size: 18px;
+  }
+
+  .navbar-menu {
+    gap: 5px;
+    justify-content: flex-start;
+    flex: 1;
+  }
+
+  .nav-button {
+    padding: 10px 15px;
+    font-size: 13px;
+    gap: 6px;
+  }
+
+  .nav-icon {
+    font-size: 16px;
+  }
+
+  .navbar-right {
+    gap: 10px;
+  }
+
+  .user-info {
+    font-size: 12px;
+  }
+}
+
+/* Mobile (480px and below) */
+@media (max-width: 480px) {
+  .navbar-container {
+    flex-direction: column;
+    padding: 10px 12px;
+    gap: 10px;
+    align-items: stretch;
+  }
+
+  .navbar-brand {
+    justify-content: center;
+  }
+
+  .brand-title {
+    font-size: 16px;
+  }
+
+  .navbar-menu {
+    width: 100%;
+    justify-content: space-around;
+    gap: 5px;
+  }
+
+  .nav-button {
+    flex: 1;
+    padding: 10px 8px;
+    font-size: 11px;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .nav-icon {
+    font-size: 14px;
+  }
+
+  .nav-text {
+    font-size: 10px;
+  }
+
+  .navbar-right {
+    justify-content: center;
+    width: 100%;
+  }
+
+  .user-info {
+    font-size: 11px;
+  }
+}
+
+/* Small Mobile (below 340px) */
+@media (max-width: 340px) {
+  .navbar-container {
+    padding: 8px 10px;
+  }
+
+  .brand-title {
+    font-size: 14px;
+  }
+
+  .nav-button {
+    padding: 8px 5px;
+    font-size: 10px;
+  }
+
+  .nav-icon {
+    font-size: 12px;
+  }
+
+  .nav-text {
+    display: none;
+  }
+}
+
+/* ========================================
+   Accessibility
+   ======================================== */
+
+.nav-button:focus {
+  outline: 2px solid white;
+  outline-offset: 2px;
+}
+
+.nav-button:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 2px;
+}
+
+/* ========================================
+   Dark Mode Support (Optional)
+   ======================================== */
+
+@media (prefers-color-scheme: dark) {
+  .navbar {
+    background: linear-gradient(135deg, #2a2a4a 0%, #1a1a3a 100%);
+  }
+
+  .nav-button:hover {
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  .nav-button.active {
+    background: #333;
+    color: #667eea;
+    border-color: #667eea;
+  }
+}
